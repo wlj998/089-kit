@@ -6,7 +6,9 @@
 #   eon no-update 10.144.144.14 --force
 set -euo pipefail
 
-KIT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+SRC="${BASH_SOURCE[0]:-$0}"
+while [ -L "$SRC" ]; do SRC="$(readlink "$SRC")"; done
+KIT_DIR="$(cd "$(dirname "$SRC")" && pwd)"
 CMD="${1:-list}"
 if [ "$CMD" = "list" ]; then
   python3 "$KIT_DIR/tools/apply.py" --list
