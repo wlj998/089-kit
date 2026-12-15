@@ -18,6 +18,13 @@
 curl -fsSL https://gh-proxy.com/https://raw.githubusercontent.com/wlj998/089-kit/main/install.sh | bash -s zh-CN
 ```
 
+车机没有 curl 时用 python3 版（效果一样）：
+
+```bash
+python3 -c "import urllib.request;exec(urllib.request.urlopen('https://gh-proxy.com/https://raw.githubusercontent.com/wlj998/089-kit/main/install.sh').read())" zh-CN
+```
+（这行 `exec` 里要传参数的话不方便，python 版适合直接跑默认 `zh-CN`；带 `--force` 等参数请用 curl 或 Mac 端 `eon`）
+
 装完自动做：
 
 1. 检查 `/data/openpilot` 是否为 089（版本 `2023.04.13` / `c6efa83`），不是就拒绝（加 `--force` 可硬装）；
