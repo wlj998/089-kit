@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# 089-kit 的 Mac 端小工具：从本机库目录直接经 SSH 推到车机并安装
+#   eon list
+#   eon zh-CN                 # 默认 SSH 目标：$EON_TARGET 或 eon-remote
+#   eon zh-CN eon             # 指定 ssh 别名 / user@ip
+#   eon no-update 10.144.144.14 --force
+set -euo pipefail
+
+KIT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+CMD="${1:-list}"
+if [ "$CMD" = "list" ]; then
+  python3 "$KIT_DIR/tools/apply.py" --list
+  exit 0
+fi
+if [ "$CMD" = "update" ]; then
+  git -C "$KIT_DIR" pull --ff-only
+  exit 0
+fi
+
+PKG="$CMD"; shift || true
+TARGET="${EON_TARGET:-eon-remote}"
+if [ $# -gt 0 ] && [[ "$1" != -* ]]; then
+  TARGET="$1"; shift
+fi
+
+ssh -o ConnectTimeout=15 "$TARGET" 'rm -rf /tmp/089-kit.ship && mkdir -p /tmp/089-kit.ship && tar xzf - -C /tmp/089-kit.ship && bash /tmp/089-kit.ship/install.sh '"$PKG"' '"$*"'' < <(tar -czf - -C "$KIT_DIR" --exclude=.git --exclude=__pycache__ .)

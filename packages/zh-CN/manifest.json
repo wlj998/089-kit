@@ -1,0 +1,31 @@
+{
+  "name": "zh-CN",
+  "title": "简体中文完整语言包",
+  "desc": "UI 461 条 (main_zh-CHS.qm/.ts) + 告警 91 条 (events.mo)，并把界面语言设为简体中文",
+  "requires_version": "2023.04.13",
+  "requires_commit": "c6efa83",
+  "files": [
+    {
+      "src": "files/main_zh-CHS.qm",
+      "dst": "selfdrive/ui/translations/main_zh-CHS.qm",
+      "mode": "600",
+      "md5": "7ea9ce12977a6e8de3df509437b4db5f"
+    },
+    {
+      "src": "files/main_zh-CHS.ts",
+      "dst": "selfdrive/ui/translations/main_zh-CHS.ts",
+      "mode": "600",
+      "md5": "e12018a21738d903a2e721ef4d42bde3"
+    },
+    {
+      "src": "files/events.mo",
+      "dst": "selfdrive/assets/locales/zh-CN/LC_MESSAGES/events.mo",
+      "mode": "600",
+      "md5": "16a2602c70b44f81405c888183bbd616"
+    }
+  ],
+  "params": {
+    "LanguageSetting": "main_zh-CHS"
+  },
+  "restart_ui": true
+}

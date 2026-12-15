@@ -1,0 +1,16 @@
+{
+  "name": "no-update",
+  "title": "关闭自动更新检查",
+  "desc": "停用 updated 进程，清掉 checking... 状态；避免一直检查和误点下载把车机代码覆盖成上游版本",
+  "requires_version": "2023.04.13",
+  "requires_commit": "c6efa83",
+  "files": [],
+  "params": {
+    "DisableUpdates": "1",
+    "UpdaterState": "idle",
+    "UpdaterFetchAvailable": "0",
+    "UpdateAvailable": "0",
+    "UpdateFailedCount": "0"
+  },
+  "run": "post.sh"
+}
