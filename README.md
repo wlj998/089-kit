@@ -18,12 +18,11 @@
 curl -fsSL https://gh-proxy.com/https://raw.githubusercontent.com/wlj998/089-kit/main/install.sh | bash -s zh-CN
 ```
 
-车机没有 curl 时用 python3 版（效果一样）：
+车机没有 curl 时用 python3 版（效果一样，参数直接写在末尾，可加 `--force` / `--no-restart`）：
 
 ```bash
-python3 -c "import urllib.request;exec(urllib.request.urlopen('https://gh-proxy.com/https://raw.githubusercontent.com/wlj998/089-kit/main/install.sh').read())" zh-CN
+python3 -c "import urllib.request;open('/tmp/089install.sh','wb').write(urllib.request.urlopen('https://gh-proxy.com/https://raw.githubusercontent.com/wlj998/089-kit/main/install.sh').read())" && bash /tmp/089install.sh zh-CN
 ```
-（这行 `exec` 里要传参数的话不方便，python 版适合直接跑默认 `zh-CN`；带 `--force` 等参数请用 curl 或 Mac 端 `eon`）
 
 装完自动做：
 
